@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liz Denak Ventures | FDA Consulting Services</title>
+<meta name="description" content="Liz Denak Ventures provides FDA registration consulting: product dossiers for allopathic, herbal, food and cosmetic products, warehouse licensing, internal audits and training.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#0a3cc9;
+    --blue-dark:#06257f;
+    --blue-deep:#041a5c;
+    --yellow:#ffe600;
+    --yellow-soft:#fff6a8;
+    --ink:#0f1a3d;
+    --muted:#5b668a;
+    --bg:#f6f8ff;
+    --white:#fff;
+    --radius:20px;
+    --shadow:0 20px 50px -20px rgba(10,60,201,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',sans-serif;color:var(--ink);background:var(--white);line-height:1.65;overflow-x:hidden}
+  img,svg{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .container{width:min(1140px,92%);margin-inline:auto}
+  h1,h2,h3{line-height:1.15}
+  .serif{font-family:'Playfair Display',serif}
+
+  /* NAV */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s;padding:18px 0}
+  header.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 4px 30px rgba(10,60,201,.12);padding:10px 0}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-weight:800;font-size:1.15rem;letter-spacing:.5px;color:#fff;display:flex;align-items:center;gap:10px;transition:.3s}
+  .logo .mark{width:40px;height:40px;border-radius:12px;background:var(--yellow);color:var(--blue-deep);display:grid;place-items:center;font-weight:800}
+  header.scrolled .logo{color:var(--blue)}
+  nav ul{display:flex;gap:30px;list-style:none;align-items:center}
+  nav a{font-weight:500;font-size:.95rem;color:#fff;transition:.2s}
+  header.scrolled nav a{color:var(--ink)}
+  nav a:hover{color:var(--yellow)}
+  header.scrolled nav a:hover{color:var(--blue)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;font-weight:600;font-size:.95rem;border:2px solid transparent;cursor:pointer;transition:.25s;font-family:inherit}
+  .btn-yellow{background:var(--yellow);color:var(--blue-deep)}
+  .btn-yellow:hover{transform:translateY(-3px);box-shadow:0 12px 25px -8px rgba(255,230,0,.7)}
+  .btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+  .btn-ghost:hover{background:#fff;color:var(--blue)}
+  .btn-blue{background:var(--blue);color:#fff}
+  .btn-blue:hover{background:var(--blue-dark);transform:translateY(-3px);box-shadow:var(--shadow)}
+  nav .btn{padding:10px 22px;color:var(--blue-deep)!important}
+  .burger{display:none;background:none;border:0;cursor:pointer;width:32px;height:24px;position:relative}
+  .burger span{position:absolute;left:0;width:100%;height:3px;background:#fff;border-radius:3px;transition:.3s}
+  header.scrolled .burger span{background:var(--blue)}
+  .burger span:nth-child(1){top:0}.burger span:nth-child(2){top:10px}.burger span:nth-child(3){top:20px}
+  .burger.open span:nth-child(1){top:10px;transform:rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){top:10px;transform:rotate(-45deg)}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;
+    background:radial-gradient(circle at 80% 20%,#2b63ff 0,transparent 45%),linear-gradient(135deg,var(--blue-deep),var(--blue) 70%);overflow:hidden;padding:130px 0 90px}
+  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(2px)}
+  .hero::before{width:520px;height:520px;right:-140px;bottom:-180px;background:rgba(255,230,0,.14)}
+  .hero::after{width:260px;height:260px;left:-80px;top:20%;border:2px dashed rgba(255,255,255,.18)}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;position:relative;z-index:2}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:8px 18px;border-radius:999px;font-size:.85rem;font-weight:500;margin-bottom:24px}
+  .badge i{width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 4px rgba(255,230,0,.3)}
+  .hero h1{font-size:clamp(2.4rem,5.4vw,4.1rem);font-weight:800;margin-bottom:22px}
+  .hero h1 em{font-style:normal;color:var(--yellow);position:relative}
+  .hero p.lead{font-size:1.12rem;opacity:.9;max-width:540px;margin-bottom:36px}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+  .hero-points{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap;font-size:.9rem;opacity:.9}
+  .hero-points span{display:flex;gap:8px;align-items:center}
+  .hero-points svg{width:18px;color:var(--yellow)}
+
+  .card-stack{position:relative;height:440px}
+  .glass{position:absolute;background:rgba(255,255,255,.96);color:var(--ink);border-radius:var(--radius);box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+  .glass.main{inset:20px 10px 40px 20px;padding:28px;animation:float 6s ease-in-out infinite}
+  .glass.main h4{font-size:1rem;color:var(--blue);margin-bottom:4px}
+  .glass.main small{color:var(--muted)}
+  .check-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #eef1fb;font-size:.92rem;font-weight:500}
+  .check-row:last-of-type{border:0}
+  .tick{width:26px;height:26px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
+  .tick svg{width:14px;color:var(--yellow)}
+  .bar{height:9px;background:#e8edff;border-radius:99px;margin-top:16px;overflow:hidden}
+  .bar b{display:block;height:100%;width:82%;background:linear-gradient(90deg,var(--blue),#4f86ff);border-radius:99px}
+  .glass.chip{padding:14px 20px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:.88rem}
+  .glass.chip.c1{right:-6px;top:0;animation:float 5s ease-in-out infinite .5s}
+  .glass.chip.c2{left:-20px;bottom:10px;animation:float 7s ease-in-out infinite 1s}
+  .dot{width:34px;height:34px;border-radius:10px;background:var(--yellow);display:grid;place-items:center;color:var(--blue-deep)}
+  .dot svg{width:18px}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+  /* SECTIONS */
+  section{padding:100px 0}
+  .eyebrow{color:var(--blue);font-weight:700;font-size:.82rem;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:34px;height:3px;background:var(--yellow);border-radius:3px;box-shadow:0 0 0 1px var(--blue-deep) inset}
+  .title{font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:800;margin-bottom:16px}
+  .sub{color:var(--muted);max-width:620px}
+  .center{text-align:center}.center .eyebrow{justify-content:center}.center .sub{margin-inline:auto}
+
+  /* SERVICES */
+  #services{background:var(--bg)}
+  .grid-services{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:26px;margin-top:56px}
+  .svc{background:#fff;padding:36px 30px;border-radius:var(--radius);border:1px solid #e6ebfb;transition:.3s;position:relative;overflow:hidden}
+  .svc::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--yellow);transition:.4s}
+  .svc:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:transparent}
+  .svc:hover::after{width:100%}
+  .ico{width:60px;height:60px;border-radius:18px;background:var(--blue);display:grid;place-items:center;margin-bottom:22px;color:var(--yellow)}
+  .ico svg{width:28px}
+  .svc h3{font-size:1.2rem;margin-bottom:10px}
+  .svc p{color:var(--muted);font-size:.95rem}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .tags span{font-size:.78rem;font-weight:600;background:var(--yellow-soft);color:var(--blue-deep);padding:5px 12px;border-radius:99px}
+
+  /* PROCESS */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;margin-top:60px;position:relative}
+  .step{text-align:center;padding:0 10px}
+  .num{width:72px;height:72px;margin:0 auto 20px;border-radius:50%;background:var(--blue);color:var(--yellow);font-weight:800;font-size:1.5rem;display:grid;place-items:center;box-shadow:0 0 0 8px #e4ebff;position:relative;z-index:2}
+  .step h3{font-size:1.08rem;margin-bottom:8px}
+  .step p{font-size:.92rem;color:var(--muted)}
+
+  /* WHY */
+  #why{background:linear-gradient(135deg,var(--blue-deep),var(--blue));color:#fff;position:relative;overflow:hidden}
+  #why::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:rgba(255,230,0,.1)}
+  #why .eyebrow{color:var(--yellow)}
+  #why .sub{color:rgba(255,255,255,.8)}
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;position:relative;z-index:2}
+  .why-list{display:grid;gap:18px}
+  .why-item{display:flex;gap:18px;padding:22px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);transition:.3s}
+  .why-item:hover{background:rgba(255,255,255,.15);transform:translateX(8px)}
+  .why-item .dot{flex:none;width:44px;height:44px}
+  .why-item h3{font-size:1.02rem;margin-bottom:4px}
+  .why-item p{font-size:.9rem;opacity:.8}
+
+  /* FAQ */
+  .faq{max-width:780px;margin:56px auto 0;display:grid;gap:14px}
+  details{background:var(--bg);border-radius:16px;padding:6px 26px;border:1px solid #e6ebfb;transition:.3s}
+  details[open]{background:#fff;box-shadow:var(--shadow);border-color:transparent}
+  summary{cursor:pointer;list-style:none;font-weight:600;padding:18px 0;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.6rem;color:var(--blue);transition:.3s;line-height:1}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted);padding-bottom:20px;font-size:.95rem}
+
+  /* CONTACT */
+  #contact{background:var(--bg)}
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;margin-top:56px;align-items:stretch}
+  .contact-info{background:var(--blue);color:#fff;border-radius:var(--radius);padding:44px 36px;position:relative;overflow:hidden}
+  .contact-info::after{content:"";position:absolute;right:-70px;bottom:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,230,0,.2)}
+  .contact-info h3{font-size:1.5rem;margin-bottom:12px}
+  .contact-info > p{opacity:.85;margin-bottom:30px}
+  .ci{display:flex;gap:16px;align-items:center;margin-bottom:22px;position:relative;z-index:2}
+  .ci .dot{width:48px;height:48px;border-radius:14px}
+  .ci small{display:block;opacity:.7;font-size:.8rem}
+  .ci a{font-weight:600;word-break:break-all}
+  .ci a:hover{color:var(--yellow)}
+  form{background:#fff;border-radius:var(--radius);padding:40px 36px;box-shadow:var(--shadow);display:grid;gap:18px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  label{font-size:.82rem;font-weight:600;color:var(--ink);display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;padding:14px 16px;border:2px solid #e6ebfb;border-radius:12px;font-family:inherit;font-size:.95rem;background:var(--bg);transition:.2s;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);background:#fff}
+  textarea{min-height:120px;resize:vertical}
+  .form-btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn-wa{background:#25d366;color:#fff}
+  .btn-wa:hover{transform:translateY(-3px);box-shadow:0 12px 25px -8px rgba(37,211,102,.6)}
+  .btn svg{width:20px}
+
+  /* FOOTER */
+  footer{background:var(--blue-deep);color:#fff;padding:60px 0 28px}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.15)}
+  footer .logo{color:#fff;margin-bottom:14px}
+  footer p,footer li{opacity:.75;font-size:.92rem}
+  footer h4{margin-bottom:14px;color:var(--yellow);font-size:.95rem}
+  footer ul{list-style:none;display:grid;gap:8px}
+  footer a:hover{color:var(--yellow);opacity:1}
+  .copy{text-align:center;padding-top:24px;font-size:.85rem;opacity:.6}
+
+  .wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.55);animation:pulse 2.4s infinite}
+  .wa-float svg{width:32px;color:#fff}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 20px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.show{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .hero-grid,.why-grid,.contact-grid,.foot{grid-template-columns:1fr}
+    .card-stack{height:380px;max-width:460px;margin-inline:auto;width:100%}
+    section{padding:76px 0}
+    .burger{display:block}
+    header.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}
+    nav ul{position:fixed;height:100vh;height:100dvh;inset:0 0 0 auto;width:min(300px,80%);background:var(--blue-deep);flex-direction:column;justify-content:center;gap:28px;transform:translateX(100%);transition:.4s}
+    nav ul.open{transform:none}
+    nav a,header.scrolled nav a{color:#fff;font-size:1.1rem}
+    .burger{z-index:70}
+    .burger.open span{background:#fff!important}
+    .row{grid-template-columns:1fr}
+  }
+  @media(max-width:520px){
+    .hero{padding:110px 0 70px}
+    .btn{padding:13px 22px}
+    .hero-cta .btn{width:100%;justify-content:center}
+    .form-btns .btn{width:100%;justify-content:center}
+    .glass.main{padding:20px}
+    .glass.chip.c2{left:0}
+    .contact-info,form{padding:30px 22px}
+    .wa-float{width:54px;height:54px;right:16px;bottom:16px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="container nav">
+    <a href="#top" class="logo"><span class="mark">LD</span>Liz Denak Ventures</a>
+    <nav>
+      <ul id="menu">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact" class="btn btn-yellow">Get in Touch</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge"><i></i> FDA Consulting Services</div>
+      <h1>Get your products <em>FDA-registered</em> without the stress.</h1>
+      <p class="lead">We prepare your registration dossiers, licensing documents and compliance systems, so you can focus on growing your business while we handle the paperwork.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-yellow">Request a Consultation →</a>
+        <a href="#services" class="btn btn-ghost">Explore Services</a>
+      </div>
+      <div class="hero-points">
+        <span><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Allopathic &amp; Herbal</span>
+        <span><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Food &amp; Cosmetics</span>
+        <span><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Licences &amp; Audits</span>
+      </div>
+    </div>
+
+    <div class="card-stack" aria-hidden="true">
+      <div class="glass main">
+        <h4>Registration Dossier</h4>
+        <small>Preparation checklist</small>
+        <div style="margin-top:14px">
+          <div class="check-row"><span class="tick"><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Product information compiled</div>
+          <div class="check-row"><span class="tick"><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Quality &amp; safety documents</div>
+          <div class="check-row"><span class="tick"><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Labelling reviewed</div>
+          <div class="check-row"><span class="tick"><svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Ready for submission</div>
+        </div>
+        <div class="bar"><b></b></div>
+      </div>
+      <div class="glass chip c1"><span class="dot"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></span>Compliance Ready</div>
+      <div class="glass chip c2"><span class="dot"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Expert Guidance</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="center reveal">
+      <div class="eyebrow">What We Do</div>
+      <h2 class="title">Everything you need to get compliant</h2>
+      <p class="sub">From a single product registration to a full company compliance setup, we guide you through every requirement.</p>
+    </div>
+    <div class="grid-services">
+      <div class="svc reveal">
+        <div class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+        <h3>FDA Registration Dossiers</h3>
+        <p>Complete preparation of registration documents (dossiers) for your products, organized and presented the way regulators expect.</p>
+        <div class="tags"><span>Allopathic</span><span>Herbal</span><span>Food</span><span>Cosmetic</span></div>
+      </div>
+      <div class="svc reveal">
+        <div class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <h3>FDA Registration Consultancy</h3>
+        <p>Clear, practical advice on registration issues: requirements, timelines, queries and the best route to approval for your product.</p>
+      </div>
+      <div class="svc reveal">
+        <div class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12M9 21v-8h6v8"/></svg></div>
+        <h3>Warehouse &amp; Storage Licences</h3>
+        <p>Documentation support for warehouse and storage facility licences, so your premises meet the standard from day one.</p>
+      </div>
+      <div class="svc reveal">
+        <div class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11l2 2 4-4"/></svg></div>
+        <h3>Internal Audit</h3>
+        <p>Find gaps before an inspector does. We review your processes and records and help you fix what needs fixing.</p>
+      </div>
+      <div class="svc reveal">
+        <div class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></svg></div>
+        <h3>Comprehensive Training</h3>
+        <p>Training programs that equip your team to understand FDA requirements and maintain compliance long after registration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="center reveal">
+      <div class="eyebrow">How It Works</div>
+      <h2 class="title">A simple path to registration</h2>
+      <p class="sub">No confusion. Just four clear steps from first call to submission.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">1</div><h3>Consultation</h3><p>Tell us about your product and goals. We explain exactly what is required.</p></div>
+      <div class="step reveal"><div class="num">2</div><h3>Document Review</h3><p>We assess what you already have and identify what is missing.</p></div>
+      <div class="step reveal"><div class="num">3</div><h3>Dossier Preparation</h3><p>We compile and prepare your complete, well-organized dossier.</p></div>
+      <div class="step reveal"><div class="num">4</div><h3>Submission Support</h3><p>We guide you through submission and respond to follow-up queries.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="container why-grid">
+    <div class="reveal">
+      <div class="eyebrow">Why Choose Us</div>
+      <h2 class="title">Regulatory work, made simple.</h2>
+      <p class="sub">FDA requirements can feel overwhelming. We turn complex regulation into clear, manageable steps and stay with you until the job is done.</p>
+      <a href="#contact" class="btn btn-yellow" style="margin-top:30px">Talk to Us Today →</a>
+    </div>
+    <div class="why-list">
+      <div class="why-item reveal"><span class="dot"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><div><h3>Focused FDA expertise</h3><p>Registration and compliance is all we do, across four product categories.</p></div></div>
+      <div class="why-item reveal"><span class="dot"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></span><div><h3>Save time and avoid delays</h3><p>Well-prepared documents mean fewer queries and a smoother process.</p></div></div>
+      <div class="why-item reveal"><span class="dot"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span><div><h3>Personal, one-on-one support</h3><p>You deal directly with us, with clear answers and honest advice.</p></div></div>
+      <div class="why-item reveal"><span class="dot"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></span><div><h3>Long-term compliance</h3><p>Audits and training help you stay compliant after approval.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="center reveal">
+      <div class="eyebrow">FAQ</div>
+      <h2 class="title">Common questions</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Which products can you register?</summary><p>We prepare registration dossiers for allopathic (conventional medicine), herbal, food and cosmetic products.</p></details>
+      <details><summary>Do you only prepare documents, or also give advice?</summary><p>Both. We prepare full dossiers and also offer general consultancy on any FDA registration issue you are facing.</p></details>
+      <details><summary>Can you help with warehouse or storage facility licences?</summary><p>Yes. We prepare the documentation needed for warehouse and storage facility licences.</p></details>
+      <details><summary>Do you train staff?</summary><p>Yes. We run comprehensive training programs so your team understands requirements and keeps your business compliant.</p></details>
+      <details><summary>How do I get started?</summary><p>Send us a message by WhatsApp, email or the form below. We will arrange a consultation to understand your needs.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="center reveal">
+      <div class="eyebrow">Contact</div>
+      <h2 class="title">Let's get your product registered</h2>
+      <p class="sub">Tell us what you need and we will get back to you.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Liz Denak Ventures</h3>
+        <p>FDA Consulting Services</p>
+        <div class="ci"><span class="dot"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg></span><div><small>Email</small><a href="mailto:lizdenak@gmail.com">lizdenak@gmail.com</a></div></div>
+        <div class="ci"><span class="dot"><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></span><div><small>Phone / WhatsApp</small><a href="tel:+233573400916">057 340 0916</a></div></div>
+      </div>
+
+      <form id="contactForm" class="reveal">
+        <div class="row">
+          <div><label for="name">Full name</label><input id="name" required placeholder="Your name"></div>
+          <div><label for="phone">Phone</label><input id="phone" placeholder="Your phone number"></div>
+        </div>
+        <div>
+          <label for="service">I need help with</label>
+          <select id="service">
+            <option>FDA registration dossier</option>
+            <option>FDA registration consultancy</option>
+            <option>Warehouse / storage facility licence</option>
+            <option>Internal audit</option>
+            <option>Training program</option>
+          </select>
+        </div>
+        <div><label for="msg">Message</label><textarea id="msg" placeholder="Tell us briefly about your product or question..."></textarea></div>
+        <div class="form-btns">
+          <button type="button" class="btn btn-wa" id="sendWa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>Send on WhatsApp</button>
+          <button type="submit" class="btn btn-blue">Send by Email</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <a href="#top" class="logo"><span class="mark">LD</span>Liz Denak Ventures</a>
+        <p>FDA consulting services: registration dossiers, licensing documentation, audits and training.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul><li>Registration dossiers</li><li>FDA consultancy</li><li>Warehouse licences</li><li>Internal audit</li><li>Training</li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li><a href="mailto:lizdenak@gmail.com">lizdenak@gmail.com</a></li><li><a href="tel:+233573400916">057 340 0916</a></li></ul>
+      </div>
+    </div>
+    <div class="copy">© <span id="yr"></span> Liz Denak Ventures. All rights reserved.</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/233573400916?text=Hello%2C%20I%20need%20help%20with%20FDA%20registration." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+</a>
+
+<script>
+  // Header shadow on scroll
+  const header=document.getElementById('top');
+  const onScroll=()=>header.classList.toggle('scrolled',window.scrollY>40);
+  window.addEventListener('scroll',onScroll);onScroll();
+
+  // Mobile menu
+  const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',()=>{burger.classList.toggle('open');menu.classList.toggle('open')});
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('open');menu.classList.remove('open')}));
+
+  // Scroll reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
+
+  // Contact form -> WhatsApp / Email
+  function buildText(){
+    const n=document.getElementById('name').value.trim();
+    const p=document.getElementById('phone').value.trim();
+    const s=document.getElementById('service').value;
+    const m=document.getElementById('msg').value.trim();
+    return `Hello Liz Denak Ventures,\n\nName: ${n}\nPhone: ${p}\nService: ${s}\n\n${m}`;
+  }
+  document.getElementById('sendWa').addEventListener('click',()=>{
+    if(!document.getElementById('name').value.trim()){document.getElementById('name').focus();return}
+    window.open('https://wa.me/233573400916?text='+encodeURIComponent(buildText()),'_blank');
+  });
+  document.getElementById('contactForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    window.location.href='mailto:lizdenak@gmail.com?subject='+encodeURIComponent('Website enquiry: '+document.getElementById('service').value)+'&body='+encodeURIComponent(buildText());
+  });
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
